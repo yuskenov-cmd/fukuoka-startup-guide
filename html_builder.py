@@ -45,7 +45,7 @@ SVG_FAVICON: str = (
 SEEKER_LABEL_SHORT: str = "求職者"
 SEEKER_PERSONA_TITLE: str = "求職者（20代・起業活動中）"
 EDITOR_LABEL_SHORT: str = "編集部"
-EDITOR_PERSONA_TITLE: str = str(AUTHOR_PROFILE.get("name") or "福岡エージェントリスト編集部")
+EDITOR_PERSONA_TITLE: str = str(AUTHOR_PROFILE.get("name") or "福岡バーチャルオフィス＆起業準備ガイド編集部")
 
 # 共通CSS（濃紺ヘッダー・緑CTA・レスポンシブ2カラム・3問診断ウィジェット・5段階評価表）
 COMMON_CSS: str = """
@@ -795,15 +795,15 @@ def get_default_faq_items(title: str = "") -> list[dict[str, str]]:
     area = AREA_NAME
     return [
         {
-            "q": f"{area}の起業エージェントは何社くらい併用すべきですか？",
+            "q": f"{area}のバーチャルオフィス・創業支援サービスは何社くらい併用すべきですか？",
             "a": (
                 "まずは2〜3社を併用するのが一般的です。"
-                "対応条件が多い総合型エージェントと、希望職種・地域に強い特化型を組み合わせると、"
+                "対応条件が多い総合型サービスと、希望職種・地域に強い特化型を組み合わせると、"
                 "非公開創業支援の取りこぼしを防ぎやすくなります。"
             ),
         },
         {
-            "q": "起業エージェントの登録や面談に費用はかかりますか？",
+            "q": "バーチャルオフィス・創業支援サービスの登録や面談に費用はかかりますか？",
             "a": (
                 "求職者側の利用は完全無料です。"
                 "紹介先企業から成果報酬が支払われる仕組みのため、"
@@ -813,7 +813,7 @@ def get_default_faq_items(title: str = "") -> list[dict[str, str]]:
         {
             "q": f"起業前でも{area}の起業相談やオンライン面談は可能ですか？",
             "a": (
-                "可能です。多くのエージェントが平日夜や土曜日の面談、"
+                "可能です。多くのサービスが平日夜や土曜日の面談、"
                 "Web・電話でのオンライン面談に対応しています。"
                 "情報収集段階からの相談でも問題ありません。"
             ),
@@ -898,7 +898,8 @@ def build_diagnosis_widget_html(widget_id: str = "diagWidget") -> str:
     payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     wid = esc_attr(widget_id)
     return f"""
-<section class="diag-widget" id="{wid}" data-diag-widget="1" aria-label="3問タップ起業エージェント診断">
+<div style="margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;color:#475569;line-height:1.6;"><strong>【評価基準・ご利用上の注意（2026年12月時点）】</strong><br>・掲載スコア（4.8 / 5.0点等）は「月額コスト・法人登記/郵便転送対応・立地・創業支援実績」の4軸に基づく編集部独自調査スコアです。<br>・古物商許可・宅建業・建設業・有料職業紹介・人材派遣等の許認可業種は、法令上の独立事務所要件によりバーチャルオフィスでは原則許可が下りません。</div>
+        <section class="diag-widget" id="{wid}" data-diag-widget="1" aria-label="3問タップバーチャルオフィス・創業支援サービス診断">
   <div class="diag-header">
     <h3 class="diag-title">🎯 3問タップでわかる！おすすめバーチャルオフィス診断</h3>
     <span class="diag-progress" data-role="progress">0 / 3 問回答中</span>
@@ -1421,7 +1422,7 @@ def generate_comparison_bar_chart(title: str, items: list[tuple[str, int, str]])
 
 def get_category_label(title: str) -> str:
     t = title.lower()
-    if any(w in t for w in ["エージェント", "サイト", "比較", "おすすめ"]):
+    if any(w in t for w in ["サービス", "サイト", "比較", "おすすめ"]):
         return "創業支援・オフィス比較"
     if any(w in t for w in ["申請", "職務経歴書", "履歴書", "志望動機", "選考"]):
         return "書類・申請対策"
@@ -1508,7 +1509,7 @@ def deduplicate_articles(articles: list[dict[str, Any]]) -> list[dict[str, Any]]
 def get_related_html(curr_title: str, curr_path: str, db: list[dict[str, Any]], prefix: str = "../") -> str:
     deduped = deduplicate_articles(db)
     words = [t.lower() for t in TAGS_LIST] + [
-        AREA_NAME.lower(), "起業", "福岡", "天神", "博多", "大名・薬院エリア", "料金", "申請", "エージェント"
+        AREA_NAME.lower(), "起業", "福岡", "天神", "博多", "大名・薬院エリア", "料金", "申請", "サービス"
     ]
     hits = [w for w in words if w in curr_title.lower()]
     pool = [x for x in deduped if x.get("path") != curr_path]
@@ -1608,10 +1609,10 @@ def _render_shell(
 <footer class="site-footer">
   <div class="footer-inner">
     <div><strong>{esc_attr(SITE_NAME)}</strong>（運営：{author_name}）</div>
-    <div><a href="{prefix}index.html">トップ</a> ｜ <a href="{prefix}{d1_file}">起業辞典</a> ｜ <a href="{prefix}{d2_file}">業界辞典</a> ｜ <a href="{prefix}privacy.html">運営者情報・免責事項</a> ｜ <a href="{prefix}privacy.html#contact">お問い合わせ</a></div>
+    <div><a href="{prefix}index.html">トップ</a> ｜ <a href="{prefix}{d1_file}">起業辞典</a> ｜ <a href="{prefix}{d2_file}">業界辞典</a> ｜ <a href="{prefix}privacy.html">運営者情報・ポリシー</a> ｜ <a href="{prefix}privacy.html#contact">お問い合わせ</a></div>
     <div style="font-size:0.75rem;color:#94a3b8;line-height:1.6;">
       ※当サイトの一部リンクにはアフィリエイト広告（PR）が含まれます。<br>
-      ※当サイトは福岡・九州エリアの起業エージェントを比較・紹介する情報メディアであり、直接の職業紹介や創業支援斡旋は行っておりません。
+      ※当サイトは福岡・九州エリアのバーチャルオフィス・創業融資情報を比較・紹介する情報メディアであり、直接の不動産賃貸仲介や融資斡旋は行っておりません。
     </div>
   </div>
 </footer>
