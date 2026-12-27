@@ -1609,7 +1609,7 @@ def _render_shell(
 <footer class="site-footer">
   <div class="footer-inner">
     <div><strong>{esc_attr(SITE_NAME)}</strong>（運営：{author_name}）</div>
-    <div><a href="{prefix}index.html">トップ</a> ｜ <a href="{prefix}{d1_file}">起業辞典</a> ｜ <a href="{prefix}{d2_file}">業界辞典</a> ｜ <a href="{prefix}privacy.html">運営者情報・ポリシー</a> ｜ <a href="{prefix}privacy.html#contact">お問い合わせ</a></div>
+    <div><a href="{prefix}index.html">トップ</a> ｜ <a href="{prefix}{d1_file}">福岡・創業支援＆制度融資用語集</a> ｜ <a href="{prefix}{d2_file}">法人登記・バーチャルオフィス用語辞典</a> ｜ <a href="{prefix}privacy.html">運営者情報・ポリシー</a> ｜ <a href="{prefix}privacy.html#contact">お問い合わせ</a></div>
     <div style="font-size:0.75rem;color:#94a3b8;line-height:1.6;">
       ※当サイトの一部リンクにはアフィリエイト広告（PR）が含まれます。<br>
       ※当サイトは福岡・九州エリアのバーチャルオフィス・創業融資情報を比較・紹介する情報メディアであり、直接の不動産賃貸仲介や融資斡旋は行っておりません。
