@@ -35,3 +35,10 @@ def sync_from_supabase():
 
 if __name__ == "__main__":
     sync_from_supabase()
+
+# [ENV_OVERRIDE_SITE_URL]
+import os as _os
+if _os.getenv("SITE_URL"):
+    SITE_URL = _os.getenv("SITE_URL").rstrip("/")
+else:
+    print("Warning: SITE_URL is not set. Falling back to config.json.")
