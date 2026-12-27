@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 *.bak
 .DS_Store
+
+audit_bundle.txt
