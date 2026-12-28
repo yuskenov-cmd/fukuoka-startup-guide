@@ -499,7 +499,7 @@ def generate_article_data(
 
     prompt = (
         f"{area_name}（天神・博多・北九州）の転職市場・年収相場・キャリア支援に精通した編集者として、"
-        "求職者が実際に検索して役立つ転職記事データをJSON形式で生成してください。\n"
+        "起業家が実際に検索して役立つ転職記事データをJSON形式で生成してください。\n"
         f"{hint_text}"
         "【重複回避ルール】以下の既存タイトル・切り口と重複しない新しいテーマ・視点を選んでください:\n"
         f"{existing_text}\n\n"
@@ -540,7 +540,7 @@ def generate_article_data(
             break
         deficit = min_chars - current_len + 500
         expand_prompt = (
-            f"以下の転職記事の本文を、{area_name}の求職者向けに約{deficit}文字分加筆してください。\n"
+            f"以下の転職記事の本文を、{area_name}の起業家向けに約{deficit}文字分加筆してください。\n"
             "既存の構成やトーンを維持し、加筆分のHTMLセクション（<h2>/<h3>/<p>/<ul>）と追加FAQをJSONで返してください。\n"
             f"タイトル: {article.get('title', '')}\n"
             f"現在の本文（抜粋）: {article.get('body_html', '')[-1800:]}\n"
@@ -596,7 +596,7 @@ def generate_dict_term(
     known_preview = ", ".join(known_list[:40]) if known_list else "なし"
 
     prompt = (
-        f"{role_desc}として、{area_name}の求職者に役立つ用語を{target_count}件選定し、"
+        f"{role_desc}として、{area_name}の起業家に役立つ用語を{target_count}件選定し、"
         "JSON形式で出力してください。\n"
         f"既存用語（重複禁止）: {known_preview}\n"
         f"参考記事タイトル: {context_title or '福岡エリアの転職ガイド'}\n"

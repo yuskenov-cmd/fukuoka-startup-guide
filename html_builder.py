@@ -42,8 +42,8 @@ SVG_FAVICON: str = (
 )
 
 # 表記揺れ防止用の統一ラベル
-SEEKER_LABEL_SHORT: str = "求職者"
-SEEKER_PERSONA_TITLE: str = "求職者（20代・起業活動中）"
+SEEKER_LABEL_SHORT: str = "起業家・経営者"
+SEEKER_PERSONA_TITLE: str = "起業家・経営者（20代・起業活動中）"
 EDITOR_LABEL_SHORT: str = "編集部"
 EDITOR_PERSONA_TITLE: str = str(AUTHOR_PROFILE.get("name") or "福岡バーチャルオフィス＆起業準備ガイド編集部")
 
@@ -805,7 +805,7 @@ def get_default_faq_items(title: str = "") -> list[dict[str, str]]:
         {
             "q": "バーチャルオフィス・創業支援サービスの登録や面談に費用はかかりますか？",
             "a": (
-                "求職者側の利用は完全無料です。"
+                "起業家・経営者側の利用は完全無料です。"
                 "紹介先企業から成果報酬が支払われる仕組みのため、"
                 "書類添削・申請対策・料金交渉まで費用負担なしで受けられます。"
             ),
@@ -1343,7 +1343,7 @@ def generate_speech_bubble_dialogue(
 def ensure_dialogue_labels(body_html: str) -> str:
     """
     SVGの色コード判定を完全に廃止し、会話ブロック内の出現順番
-    （1個目=求職者、2個目=編集部、以降交互）で100%確実に縦並びラベルを割り当てる。
+    （1個目=起業家・経営者、2個目=編集部、以降交互）で100%確実に縦並びラベルを割り当てる。
     """
     if not body_html:
         return body_html
@@ -1361,7 +1361,7 @@ def ensure_dialogue_labels(body_html: str) -> str:
     )
 
     cleaned = re.sub(
-        r'<span\b[^>]*>\s*(?:求職者|編集部アドバイザー|編集部)\s*</span>',
+        r'<span\b[^>]*>\s*(?:起業家・経営者|編集部アドバイザー|編集部)\s*</span>',
         "",
         body_html,
         flags=re.DOTALL,
